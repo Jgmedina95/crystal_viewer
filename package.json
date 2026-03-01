@@ -1,0 +1,114 @@
+{
+  "name": "crystal-viewer",
+  "displayName": "Crystal Viewer - LLM CIF Extractor",
+  "description": "Extract CIF crystal structures from LLM outputs and visualize them with CCView",
+  "version": "0.1.0",
+  "publisher": "Jgmedina95",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Visualization",
+    "Data Science"
+  ],
+  "keywords": [
+    "crystal",
+    "cif",
+    "structure",
+    "chemistry",
+    "llm",
+    "visualization"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "crystalViewer.extractAndView",
+        "title": "Extract CIF & View Crystal Structure",
+        "category": "Crystal Viewer"
+      },
+      {
+        "command": "crystalViewer.extractFromClipboard",
+        "title": "View Crystal Structure from Clipboard",
+        "category": "Crystal Viewer"
+      },
+      {
+        "command": "crystalViewer.watchEditor",
+        "title": "Watch Editor for CIF Blocks",
+        "category": "Crystal Viewer"
+      },
+      {
+        "command": "crystalViewer.streamAndView",
+        "title": "Simulate LLM Stream & Auto-View CIF",
+        "category": "Crystal Viewer"
+      },
+      {
+        "command": "crystalViewer.llmAndView",
+        "title": "Send to LLM & Auto-View CIF",
+        "category": "Crystal Viewer"
+      },
+      {
+        "command": "crystalViewer.watchTerminal",
+        "title": "Toggle Terminal CIF Watcher",
+        "category": "Crystal Viewer"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "crystalViewer.extractAndView",
+          "group": "crystal_viewer",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "crystalViewer.extractAndView",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Crystal Viewer",
+      "properties": {
+        "crystalViewer.tempDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Custom directory for temporary CIF files. Leave empty to use system temp."
+        },
+        "crystalViewer.autoDetect": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically detect CIF blocks in editors and show a notification."
+        },
+        "crystalViewer.cleanupOnExit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remove temporary CIF files when VS Code closes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "rm -rf out && npm run compile",
+    "compile": "rm -rf out && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.19.0",
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jgmedina95/crystal_viewer"
+  },
+  "dependencies": {
+    "miew": "^0.11.1"
+  }
+}

@@ -1,0 +1,9 @@
+.vscode-test/
+out/test/
+src/
+!src/**/*.ts
+node_modules/
+!node_modules/miew/dist/
+*.map
+tsconfig.json
+.vscode/
